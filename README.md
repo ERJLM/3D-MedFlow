@@ -7,8 +7,8 @@ Official PyTorch implementation of the paper **3D-MedFlow: Self-Guided Latent Di
 </p>
 
 ## Paper Abstract
-Latent diffusion models have emerged as a leading approach to 3D medical image synthesis, with the potential to address challenges such as data scarcity and privacy concerns. However, sampling efficiency and synthetic image quality remain challenges that are often addressed separately.
-We propose 3D-MedFlow, a framework for 3D medical image synthesis that replaces the denoising diffusion probabilistic model (DDPM) formulation with optimal transport flow matching (OT-FM) and adds a decoder-based latent perceptual loss (LPL) to the training objective. OT-FM enables faster sampling while preserving image quality. The LPL encourages fidelity by penalizing differences between the intermediate features that the pretrained decoder extracts from predicted and ground-truth latent representations.
+Synthetic medical image generation, with latent diffusion models emerging as a leading approach, has become an important strategy to address data scarcity and privacy concerns. However, fast generation of high-quality images remains a challenge.
+We propose 3D-MedFlow, a latent diffusion framework for 3D brain MRI synthesis that replaces the denoising diffusion probabilistic model (DDPM) formulation with optimal transport flow matching (OT-FM) and incorporates the latent perceptual loss (LPL), a decoder-based perceptual loss, into the training objective. OT-FM enables faster sampling while preserving image quality, whereas LPL encourages alignment between the intermediate decoder features extracted from predicted and ground-truth latent representations.
 In experiments on 3D brain MRI, we observe that 3D-MedFlow matches the Fréchet Inception Distance (FID) and Maximum Mean Discrepancy (MMD) of the 3D MedDiffusion baseline while achieving a sampling speedup of more than $94\times$. With a larger sampling budget, 3D-MedFlow achieves $50\%$ lower FID and $60\%$ lower MMD than the baseline and generates more diverse samples, all while retaining a $10\times$ sampling speedup.
 
 
