@@ -1,0 +1,56 @@
+model:
+  seed: 0
+  batch_size: 4
+  num_workers: 8
+
+  gpus: 1
+  default_root_dir: 3D-MedFlow/results/
+  AE_ckpt: # Path to pre-trained Autoencoder used during training
+  ckpt:
+  max_steps: 122000
+  precision: 16-mixed
+
+  lr: 1e-4
+  lr_warmup_steps: 608
+  loss_type: l1
+  volume_channels: 8
+  timesteps: 1000
+  model_dim: 72
+  resnet_groups: 24
+  dim_mults: [1,1,2,4,8]
+  use_attn: [0,0,0,1,1]
+  patch_size: 1
+  vq_size: 64
+  generate_latents: False
+  is_image: False
+  num_dit: 1
+  dit_num_heads: 8
+  dit_attn_dim_head: 32
+  enable_amp: True
+  model_name: BiFlowNet
+  rf_steps: 25
+  downsample_ratio: 4
+  resolution: [48, 48, 48]
+  log_every: 100
+  ckpt_every: 600
+  ckpt_every_epochs: 1
+  
+  LPL_weight: 0.2 # Has a relative contribution to the final loss of around 20%.
+
+  percept_start_step: 0 # Adjust the start of LPL training so that it begins after the L2 loss converges.
+  # Alternatively, train without LPL until convergence, then resume from that checkpoint with LPL enabled.
+  
+  # Mask out perceptual loss for timesteps where the noise is too high (0.0 means no masking)
+  percept_snr_threshold: 3.0
+  
+
+dataset:
+  root_dir: #Path to the folder containing the images.
+  train_path: # Path to the CSV file containing the paths to the train images.
+  val_path: # Path to the CSV file containing the paths to the val images.
+  image_channels: 1
+  num_classes: 3
+
+wandb:
+  project: 'mri_generation' 
+  run_name: '3dMedFlow_BiFlow'
